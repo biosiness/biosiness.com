@@ -250,8 +250,8 @@ p{margin:0;max-width:64ch}
       <figure class="ph reveal"><img src="img/s/studio_05.webp" width="1132" height="1600" alt="Two hands flexing a translucent brown sheet of Biosiness material"></figure>
       <div class="text reveal">
         <p class="sub"><span class="l-en">A by-product of roasting, turned into a material platform.</span><span class="l-it">Un sottoprodotto della tostatura, diventato una piattaforma di materiali.</span></p>
-        <p class="l-en">Since 2018 we have been developing materials from coffee silverskin, the thin layer released from coffee beans during roasting. After years of research, testing and industrial-scale production, we have built a family of materials that offers a concrete alternative to fossil-based and animal-derived materials.</p>
-        <p class="l-it">Dal 2018 sviluppiamo soluzioni a partire dalla silverskin, la sottile pellicola che si separa dal chicco durante la tostatura. Dopo anni di ricerca, test e produzione su scala industriale, abbiamo creato una famiglia di materiali pensata per offrire un’alternativa concreta ai materiali di origine fossile o animale.</p>
+        <p class="l-en">Since 2018 we have been developing materials from coffee silverskin, the thin layer released from coffee beans during roasting. After years of research, testing and industrial-scale production, we have built a family of materials that offers a concrete alternative to PVC, PU and other fossil-based materials.</p>
+        <p class="l-it">Dal 2018 sviluppiamo soluzioni a partire dalla silverskin, la sottile pellicola che si separa dal chicco durante la tostatura. Dopo anni di ricerca, test e produzione su scala industriale, abbiamo creato una famiglia di materiali pensata per offrire un’alternativa concreta a PVC, PU e altri materiali di origine fossile.</p>
         <p class="l-en">Our technology operates at TRL 9 and is backed by a network of production partners in Northern Italy. The result is a customizable, scalable material that works with existing industrial processes.</p>
         <p class="l-it">Oggi la nostra tecnologia opera a TRL 9 ed è supportata da una rete di partner produttivi nel Nord Italia. Il risultato è un materiale personalizzabile, scalabile e compatibile con i processi industriali esistenti.</p>
       </div>
@@ -608,6 +608,18 @@ p{margin:0;max-width:64ch}
 <style>
 .how .ttl{border-color:var(--line-d);margin-bottom:24px}
 .how .claim{margin:0 auto;text-align:center;max-width:34ch;text-wrap:balance}
+.pick{border:0;margin:clamp(28px,4vw,44px) auto 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.pick legend{float:left;width:100%;text-align:center;font:600 1rem/1.4 var(--s);margin-bottom:14px;letter-spacing:0;text-transform:none}
+.pick label{position:relative;cursor:pointer}
+.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick span.o{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border:1px solid var(--line-d);font:600 .95rem/1.2 var(--s);text-align:center;transition:background .25s,color .25s}
+.pick input:checked+span.o{background:var(--on);color:var(--esp);border-color:var(--on)}
+.pick input:focus-visible+span.o{outline:2px solid var(--on);outline-offset:3px}
+.exp{margin:22px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--line-d)}
+.exp div{padding:22px 24px 24px}.exp div+div{border-left:1px solid var(--line-d)}
+.exp dt{font:500 1.35rem/1.2 var(--g);margin-bottom:8px}.exp dd{margin:0;color:var(--on-m)}
+.exp .dl,.exp[data-m=leather] .ds{display:none}.exp[data-m=leather] .dl{display:block}
+.expn{margin:16px auto 0;text-align:center;color:var(--on-m);font-size:.95rem;max-width:70ch}
 .who{list-style:none;margin:clamp(32px,4vw,52px) 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:1px solid var(--line-d)}
 .who li+li{border-left:1px solid var(--line-d)}
 .who a{display:grid;align-content:start;gap:6px;padding:16px 14px 18px;min-height:48px;text-decoration:none;position:relative;height:100%}
@@ -644,6 +656,8 @@ p{margin:0;max-width:64ch}
 .again{display:grid;grid-template-columns:1fr auto;gap:24px 48px;align-items:center;margin-top:clamp(32px,4vw,56px);padding-top:28px;border-top:1px solid var(--on)}
 .again p{font:400 clamp(1.25rem,2vw,1.6rem)/1.4 var(--g);max-width:52ch}
 @media (max-width:860px){
+.pick{display:grid;grid-template-columns:1fr 1fr}.pick legend{grid-column:1/-1}
+.exp{grid-template-columns:minmax(0,1fr)}.exp div{padding:16px 0}.exp div+div{border-left:0;border-top:1px solid var(--line-d)}.exp dt{margin-bottom:4px}
 .who{grid-template-columns:repeat(3,minmax(0,1fr))}.who li:nth-child(4){border-left:0}.who li:nth-child(n+4){border-top:1px solid var(--line-d)}.who a{padding:12px 10px 16px}
 .how .story{grid-template-columns:minmax(0,1fr)}.how .frame{aspect-ratio:4/3}.how .chapters li{padding:34px 0}.how .chapters li:first-child{border-top:0}
 .fr .lb{padding:6px 9px;font-size:.8rem}.how .fcount{font-size:1.4rem;padding:9px 12px}.offer{padding:10px 12px}
@@ -663,18 +677,36 @@ p{margin:0;max-width:64ch}
 .sct .ends{display:flex;justify-content:space-between;font-size:.88rem;color:var(--mute);margin-top:-14px}
 @media (max-width:760px){.scg{grid-template-columns:minmax(0,1fr)}}
 .cmpw{overflow-x:auto;max-width:1100px;margin:0 auto;border-top:1px solid var(--k)}
-.cmp{width:100%;min-width:720px;border-collapse:collapse;font-size:.96rem;text-align:left}
+.cmp{width:100%;min-width:760px;border-collapse:collapse;font-size:.96rem;text-align:left}
 .cmp th,.cmp td{padding:14px 18px;border-bottom:1px solid var(--grey);vertical-align:top}
 .cmp thead th{font:500 1.2rem/1.2 var(--g)}
 .cmp tbody th{font:700 .9rem/1.5 var(--s);width:20%;padding-left:0}
 .cmp td{color:var(--mute)}
 .cmp .us{background:var(--esp);color:var(--on);border-bottom-color:rgb(246 241 236/.28)}
+.cmpl{margin:0 auto clamp(28px,4vw,44px);text-align:center;font:500 clamp(1.3rem,2.4vw,1.7rem)/1.35 var(--g);max-width:44ch;text-wrap:balance}
+.cmpp{display:none}
+@media (max-width:760px){.cmpp{display:grid;grid-template-columns:1fr 1fr;gap:8px;border:0;margin:0 0 20px;padding:0}.cmpp legend{float:left;grid-column:1/-1;font:600 1rem/1.4 var(--s);letter-spacing:0;text-transform:none;margin-bottom:10px}.cmpp label{position:relative}.cmpp input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0}.cmpp span.o{display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:0 10px;border:1px solid var(--grey);font:600 .92rem/1.2 var(--s)}.cmpp input:checked+span.o{background:var(--esp);color:var(--on);border-color:var(--esp)}.cmpp input:focus-visible+span.o{outline:2px solid var(--k);outline-offset:2px}
+.cmp{min-width:0;table-layout:fixed;font-size:.92rem}.cmp th,.cmp td{padding:12px 10px;overflow-wrap:break-word}.cmp tbody th{width:27%;font-size:.85rem}.cmp thead th{font-size:1.05rem}
+#compare[data-m=leather] :is(.c-s,.c-b),#compare:is([data-m=pu],[data-m=pvc]) :is(.c-l,.c-b),#compare[data-m=bio] :is(.c-s,.c-l){display:none}}
 .cmpn{margin:22px auto 0;text-align:center;color:var(--mute);font-size:.92rem}
 </style>
 <section id="sample" class="band dark how">
   <div class="wrap">
     <h2 class="ttl reveal"><span class="l-en">How it works</span><span class="l-it">Come funziona</span></h2>
     <p class="claim reveal"><span class="l-en">Send us the material you use today. We make it again with coffee, and you try it before you order.</span><span class="l-it">Mandaci il materiale che usi oggi. Lo rifacciamo con il caffè, e tu lo provi prima di ordinare.</span></p>
+    <fieldset class="pick reveal" id="pick">
+      <legend><span class="l-en">What do you use today?</span><span class="l-it">Che cosa usi oggi?</span></legend>
+      <label><input type="radio" name="mat" value="pvc" checked><span class="o">PVC</span></label>
+      <label><input type="radio" name="mat" value="pu"><span class="o">PU</span></label>
+      <label><input type="radio" name="mat" value="leather"><span class="o"><span class="l-en">Natural leather</span><span class="l-it">Pelle naturale</span></span></label>
+      <label><input type="radio" name="mat" value="bio"><span class="o"><span class="l-en">Other biomaterials</span><span class="l-it">Altri biomateriali</span></span></label>
+    </fieldset>
+    <dl class="exp reveal" id="exp" data-m="pvc" aria-live="polite">
+      <div><dt><span class="l-en">Quality</span><span class="l-it">Qualità</span></dt><dd data-x="q"></dd></div>
+      <div><dt class="ds"><span class="l-en">Why we think it is more sustainable</span><span class="l-it">Perché per noi è più sostenibile</span></dt><dt class="dl"><span class="l-en">What is different</span><span class="l-it">Che cosa cambia</span></dt><dd data-x="s"></dd></div>
+      <div><dt><span class="l-en">Price</span><span class="l-it">Prezzo</span></dt><dd data-x="p"></dd></div>
+    </dl>
+    <p class="expn reveal"><span class="l-en">With your offer you get the facts in writing: what your version is made of, its bio-based share and where it is made.</span><span class="l-it">Con l’offerta ricevi i dati per iscritto: di che cosa è fatta la tua versione, la sua quota bio-based e dove è prodotta.</span></p>
     <ol class="who reveal" id="who">
       <li><a href="#how-1" class="you"><span><span class="l-en">You send</span><span class="l-it">Tu mandi</span></span><small><span class="l-en">Your material today</span><span class="l-it">Il tuo materiale di oggi</span></small></a></li>
       <li><a href="#how-2"><span><span class="l-en">We check</span><span class="l-it">Noi verifichiamo</span></span><small><span class="l-en">What we can match</span><span class="l-it">Che cosa possiamo rifare</span></small></a></li>
@@ -696,7 +728,7 @@ p{margin:0;max-width:64ch}
         <span class="fcount">1/6</span>
       </div>
       <ol class="chapters">
-        <li id="how-1" class="on"><span class="tag">1<i class="y"><span class="l-en">You</span><span class="l-it">Tu</span></i></span><p class="sub"><span class="l-en">Send us a piece</span><span class="l-it">Mandaci un pezzo</span></p><p class="l-en">A piece of the material you use today, A4 size or bigger: natural leather, PU, PVC, fabric or a moulded plastic part. Tell us which product it is for and what it must never do.</p><p class="l-it">Un pezzo del materiale che usi oggi, almeno formato A4: pelle naturale, PU, PVC, tessuto o un componente stampato in plastica. Dicci per quale prodotto è e che cosa non deve mai fare.</p><dl class="gp"><div><dt><span class="l-en">You pay</span><span class="l-it">Paghi</span></dt><dd><span class="l-en">Only the postage</span><span class="l-it">Solo la spedizione</span></dd></div></dl></li>
+        <li id="how-1" class="on"><span class="tag">1<i class="y"><span class="l-en">You</span><span class="l-it">Tu</span></i></span><p class="sub"><span class="l-en">Send us a piece</span><span class="l-it">Mandaci un pezzo</span></p><p class="l-en">A piece of the material you use today, A4 size or bigger: PVC, PU, natural leather, fabric or a moulded plastic part. Tell us which product it is for and what it must never do.</p><p class="l-it">Un pezzo del materiale che usi oggi, almeno formato A4: PVC, PU, pelle naturale, tessuto o un componente stampato in plastica. Dicci per quale prodotto è e che cosa non deve mai fare.</p><dl class="gp"><div><dt><span class="l-en">You pay</span><span class="l-it">Paghi</span></dt><dd><span class="l-en">Only the postage</span><span class="l-it">Solo la spedizione</span></dd></div></dl></li>
         <li id="how-2"><span class="tag">2<i><span class="l-en">We</span><span class="l-it">Noi</span></i></span><p class="sub"><span class="l-en">We check what we can match</span><span class="l-it">Verifichiamo che cosa possiamo rifare</span></p><p class="l-en">We look at colour, surface, thickness, backing and strength. Then we tell you what will be the same and what will be different.</p><p class="l-it">Guardiamo colore, superficie, spessore, supporto e resistenza. Poi ti diciamo che cosa sarà uguale e che cosa sarà diverso.</p><dl class="gp"><div><dt><span class="l-en">You get</span><span class="l-it">Ricevi</span></dt><dd><span class="l-en">A clear answer and the price of your sample</span><span class="l-it">Una risposta chiara e il prezzo del tuo campione</span></dd></div><div><dt><span class="l-en">You pay</span><span class="l-it">Paghi</span></dt><dd><span class="l-en">Nothing</span><span class="l-it">Niente</span></dd></div></dl></li>
         <li id="how-3"><span class="tag">3<i><span class="l-en">We</span><span class="l-it">Noi</span></i></span><p class="sub"><span class="l-en">We make your version</span><span class="l-it">Realizziamo la tua versione</span></p><p class="l-en">We make it with coffee silverskin and send it to you. Flat materials become our textile material. Moulded parts are made from our granules.</p><p class="l-it">La realizziamo con la silverskin del caffè e te la mandiamo. I materiali piani diventano il nostro materiale tessile. I componenti stampati si fanno con i nostri granuli.</p><dl class="gp"><div><dt><span class="l-en">You get</span><span class="l-it">Ricevi</span></dt><dd><span class="l-en">A sample made only for you</span><span class="l-it">Un campione fatto solo per te</span></dd></div><div><dt><span class="l-en">You pay</span><span class="l-it">Paghi</span></dt><dd><span class="l-en">The sample, at the price you accepted</span><span class="l-it">Il campione, al prezzo che hai accettato</span></dd></div></dl></li>
         <li id="how-4"><span class="tag">4<i class="y"><span class="l-en">You</span><span class="l-it">Tu</span></i></span><p class="sub"><span class="l-en">You try it</span><span class="l-it">Lo provi</span></p><p class="l-en">Cut it, sew it, bend it. Make a real product with it. Then tell us what to change.</p><p class="l-it">Taglialo, cucilo, piegalo. Facci un prodotto vero. Poi dicci che cosa cambiare.</p><dl class="gp"><div><dt><span class="l-en">You get</span><span class="l-it">Ricevi</span></dt><dd><span class="l-en">The changes you ask for, where they are possible</span><span class="l-it">Le modifiche che chiedi, dove sono possibili</span></dd></div><div><dt><span class="l-en">You pay</span><span class="l-it">Paghi</span></dt><dd><span class="l-en">Only a second sample, if you need one. You’ll know its price first</span><span class="l-it">Solo un secondo campione, se ti serve. Sai prima quanto costa</span></dd></div></dl></li>
@@ -725,19 +757,26 @@ p{margin:0;max-width:64ch}
   </div>
 </section>
 
-<section id="compare" class="band">
+<section id="compare" class="band" data-m="pvc">
   <div class="wrap">
     <h2 class="ttl reveal"><span class="l-en">How it compares with what you use</span><span class="l-it">A confronto con ciò che usi oggi</span></h2>
+    <p class="cmpl reveal"><span class="l-en">We don’t compete with natural leather. It is here because you know it. What we want to replace is PVC, PU and plastic.</span><span class="l-it">Non siamo in concorrenza con la pelle naturale. È qui perché la conosci. Quello che vogliamo sostituire sono PVC, PU e plastica.</span></p>
+    <fieldset class="cmpp"><legend><span class="l-en">Compare with</span><span class="l-it">Confronta con</span></legend>
+      <label><input type="radio" name="mat2" value="pvc" checked><span class="o">PVC</span></label>
+      <label><input type="radio" name="mat2" value="pu"><span class="o">PU</span></label>
+      <label><input type="radio" name="mat2" value="leather"><span class="o"><span class="l-en">Natural leather</span><span class="l-it">Pelle naturale</span></span></label>
+      <label><input type="radio" name="mat2" value="bio"><span class="o"><span class="l-en">Other biomaterials</span><span class="l-it">Altri biomateriali</span></span></label>
+    </fieldset>
     <div class="cmpw reveal" tabindex="0" role="region" aria-label="Material comparison">
       <table class="cmp">
-        <thead><tr><td></td><th scope="col" class="us">Biosiness</th><th scope="col"><span class="l-en">PU and PVC synthetics</span><span class="l-it">Sintetici in PU e PVC</span></th><th scope="col"><span class="l-en">Natural leather</span><span class="l-it">Pelle naturale</span></th></tr></thead>
+        <thead><tr><td></td><th scope="col" class="us">Biosiness</th><th scope="col" class="c-s"><span class="l-en">PU and PVC synthetics</span><span class="l-it">Sintetici in PU e PVC</span></th><th scope="col" class="c-l"><span class="l-en">Natural leather</span><span class="l-it">Pelle naturale</span></th><th scope="col" class="c-b"><span class="l-en">Other biomaterials</span><span class="l-it">Altri biomateriali</span></th></tr></thead>
         <tbody>
-          <tr><th scope="row"><span class="l-en">Made from</span><span class="l-it">Fatto con</span></th><td class="us"><span class="l-en">Coffee silverskin and a polymer binder</span><span class="l-it">Silverskin del caffè e un legante polimerico</span></td><td><span class="l-en">Plastics, usually on a textile backing</span><span class="l-it">Plastiche, di solito su un supporto tessile</span></td><td><span class="l-en">Tanned animal hides</span><span class="l-it">Pelli animali conciate</span></td></tr>
-          <tr><th scope="row"><span class="l-en">How it arrives</span><span class="l-it">Come arriva</span></th><td class="us"><span class="l-en">Rolls of even width</span><span class="l-it">Rotoli di larghezza uniforme</span></td><td><span class="l-en">Rolls of even width</span><span class="l-it">Rotoli di larghezza uniforme</span></td><td><span class="l-en">Single hides with irregular edges</span><span class="l-it">Pelli singole con bordi irregolari</span></td></tr>
-          <tr><th scope="row"><span class="l-en">Surface</span><span class="l-it">Superficie</span></th><td class="us"><span class="l-en">Even, 500+ effects</span><span class="l-it">Uniforme, oltre 500 effetti</span></td><td><span class="l-en">Even, many effects</span><span class="l-it">Uniforme, molti effetti</span></td><td><span class="l-en">Natural marks, each hide is different</span><span class="l-it">Segni naturali, ogni pelle è diversa</span></td></tr>
-          <tr><th scope="row"><span class="l-en">Thickness</span><span class="l-it">Spessore</span></th><td class="us"><span class="l-en">0.1 to 6 mm, to order</span><span class="l-it">Da 0,1 a 6 mm, su richiesta</span></td><td><span class="l-en">Depends on the supplier</span><span class="l-it">Dipende dal fornitore</span></td><td><span class="l-en">Depends on the hide and how it is split</span><span class="l-it">Dipende dalla pelle e dalla spaccatura</span></td></tr>
-          <tr><th scope="row"><span class="l-en">Scent</span><span class="l-it">Odore</span></th><td class="us"><span class="l-en">Coffee in five levels, or none</span><span class="l-it">Caffè in cinque intensità, o nessuno</span></td><td><span class="l-en">Depends on the product</span><span class="l-it">Dipende dal prodotto</span></td><td><span class="l-en">Leather</span><span class="l-it">Cuoio</span></td></tr>
-          <tr><th scope="row"><span class="l-en">Where we make it</span><span class="l-it">Dove si produce</span></th><td class="us"><span class="l-en">Northern Italy</span><span class="l-it">Nord Italia</span></td><td><span class="l-en">Depends on the supplier</span><span class="l-it">Dipende dal fornitore</span></td><td><span class="l-en">Depends on the tannery</span><span class="l-it">Dipende dalla conceria</span></td></tr>
+          <tr><th scope="row"><span class="l-en">Made from</span><span class="l-it">Fatto con</span></th><td class="us"><span class="l-en">Coffee silverskin and a polymer binder</span><span class="l-it">Silverskin del caffè e un legante polimerico</span></td><td class="c-s"><span class="l-en">Plastics, usually on a textile backing</span><span class="l-it">Plastiche, di solito su un supporto tessile</span></td><td class="c-l"><span class="l-en">Tanned animal hides</span><span class="l-it">Pelli animali conciate</span></td><td class="c-b"><span class="l-en">Plant or fungus material, often with a plastic binder</span><span class="l-it">Materiale vegetale o da funghi, spesso con un legante plastico</span></td></tr>
+          <tr><th scope="row"><span class="l-en">How it arrives</span><span class="l-it">Come arriva</span></th><td class="us"><span class="l-en">Rolls of even width</span><span class="l-it">Rotoli di larghezza uniforme</span></td><td class="c-s"><span class="l-en">Rolls of even width</span><span class="l-it">Rotoli di larghezza uniforme</span></td><td class="c-l"><span class="l-en">Single hides with irregular edges</span><span class="l-it">Pelli singole con bordi irregolari</span></td><td class="c-b"><span class="l-en">Rolls or sheets, depending on the maker</span><span class="l-it">Rotoli o fogli, dipende dal produttore</span></td></tr>
+          <tr><th scope="row"><span class="l-en">Surface</span><span class="l-it">Superficie</span></th><td class="us"><span class="l-en">Even, 500+ effects</span><span class="l-it">Uniforme, oltre 500 effetti</span></td><td class="c-s"><span class="l-en">Even, many effects</span><span class="l-it">Uniforme, molti effetti</span></td><td class="c-l"><span class="l-en">Natural marks, each hide is different</span><span class="l-it">Segni naturali, ogni pelle è diversa</span></td><td class="c-b"><span class="l-en">Depends on the maker</span><span class="l-it">Dipende dal produttore</span></td></tr>
+          <tr><th scope="row"><span class="l-en">Thickness</span><span class="l-it">Spessore</span></th><td class="us"><span class="l-en">0.1 to 6 mm, to order</span><span class="l-it">Da 0,1 a 6 mm, su richiesta</span></td><td class="c-s"><span class="l-en">Depends on the supplier</span><span class="l-it">Dipende dal fornitore</span></td><td class="c-l"><span class="l-en">Depends on the hide and how it is split</span><span class="l-it">Dipende dalla pelle e dalla spaccatura</span></td><td class="c-b"><span class="l-en">Depends on the maker</span><span class="l-it">Dipende dal produttore</span></td></tr>
+          <tr><th scope="row"><span class="l-en">Scent</span><span class="l-it">Odore</span></th><td class="us"><span class="l-en">Coffee in five levels, or none</span><span class="l-it">Caffè in cinque intensità, o nessuno</span></td><td class="c-s"><span class="l-en">Depends on the product</span><span class="l-it">Dipende dal prodotto</span></td><td class="c-l"><span class="l-en">Leather</span><span class="l-it">Cuoio</span></td><td class="c-b"><span class="l-en">Depends on the material</span><span class="l-it">Dipende dal materiale</span></td></tr>
+          <tr><th scope="row"><span class="l-en">Where it is made</span><span class="l-it">Dove si produce</span></th><td class="us"><span class="l-en">Northern Italy</span><span class="l-it">Nord Italia</span></td><td class="c-s"><span class="l-en">Depends on the supplier</span><span class="l-it">Dipende dal fornitore</span></td><td class="c-l"><span class="l-en">Depends on the tannery</span><span class="l-it">Dipende dalla conceria</span></td><td class="c-b"><span class="l-en">Depends on the maker</span><span class="l-it">Dipende dal produttore</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -949,7 +988,7 @@ footer a{color:var(--mute)}footer a:hover{color:var(--k)}
     <div class="frow">
       <img src="img/logo.webp" alt="Biosiness" width="773" height="250">
       <span class="noai l-en">Every photo on this site is real. Some were retouched, for example to remove backgrounds, but none was generated by AI.</span><span class="noai l-it">Tutte le foto di questo sito sono reali. Alcune sono state ritoccate, ad esempio per rimuovere lo sfondo, ma nessuna è stata generata con l’AI.</span>
-      <span class="flinks"><a href="https://www.linkedin.com/in/alireza-mansouri-bioe" target="_blank" rel="noopener">LinkedIn</a><a href="legal-notice/"><span class="l-en">Legal notice</span><span class="l-it">Note legali</span></a><a href="privacy/"><span class="l-en">Privacy policy</span><span class="l-it">Privacy</span></a></span>
+      <span class="flinks"><a href="articles/"><span class="l-en">Articles</span><span class="l-it">Articoli</span></a><a href="https://www.linkedin.com/in/alireza-mansouri-bioe" target="_blank" rel="noopener">LinkedIn</a><a href="legal-notice/"><span class="l-en">Legal notice</span><span class="l-it">Note legali</span></a><a href="privacy/"><span class="l-en">Privacy policy</span><span class="l-it">Privacy</span></a></span>
       <span>© 2026 Biosiness srl · P. IVA / VAT IT13880700961 · REA MI-2750015 · <span class="l-en">No cookies, no tracking</span><span class="l-it">Nessun cookie, nessun tracciamento</span></span>
     </div>
   </div>
@@ -976,7 +1015,7 @@ swb.forEach(b=>{b.addEventListener('click',()=>{cur=[+b.dataset.g,+b.dataset.i];
 
 /* language */
 const lbtn=document.querySelectorAll('.lang button');
-function setLang(l){lang=l;body.classList.toggle('it',l==='it');lbtn.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===l)));root.lang=l;try{localStorage.setItem('bsn-lang',l)}catch(e){}paint(cur);if(window.__morphName)window.__morphName();if(window.__scent)window.__scent()}
+function setLang(l){lang=l;body.classList.toggle('it',l==='it');lbtn.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===l)));root.lang=l;try{localStorage.setItem('bsn-lang',l)}catch(e){}paint(cur);if(window.__morphName)window.__morphName();if(window.__scent)window.__scent();if(window.__mat)window.__mat()}
 lbtn.forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
 let saved=null;try{saved=localStorage.getItem('bsn-lang')}catch(e){}
 setLang(saved||((navigator.language||'').toLowerCase().startsWith('it')?'it':'en'));
@@ -1083,6 +1122,22 @@ const show=i=>{cs.forEach((c,k)=>c.classList.toggle('on',k===i));fs.forEach((f,k
 const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)show(cs.indexOf(e.target))}),{rootMargin:'-50% 0px -49% 0px'});cs.forEach(c=>o.observe(c));
 ws.forEach((w,i)=>w.addEventListener('click',e=>{e.preventDefault();const r=cs[i].getBoundingClientRect(),stack=getComputedStyle(root).gridTemplateColumns.split(' ').length===1;
   const y=stack?root.querySelector('.frame').offsetHeight+72:innerHeight/2-r.height/2;scrollTo({top:scrollY+r.top-y,behavior:reduce?'auto':'smooth'})}))}
+
+/* what do you use today: answers for the chosen material */
+const EX={en:{
+leather:['We don’t compete with natural leather, which has qualities of its own. If you need an even surface along the whole roll, test ours before you order.','It starts from coffee silverskin, a by-product of roasting that is mostly thrown away. It is not made from hides, and it comes in even rolls.','A fair price, in writing, before you order. It depends on thickness, finish and quantity.'],
+pu:['Our aim is the same quality or better. We match softness, thickness and surface, and you test it before you order.','Coffee silverskin, a by-product of roasting that is mostly thrown away, takes the place of part of the plastic.','A fair price, in writing, before you order. It depends on thickness, finish and quantity.'],
+pvc:['Our aim is the same quality or better. We match thickness, surface and strength, and you test it before you order.','It contains no PVC. Coffee silverskin, a by-product of roasting that is mostly thrown away, takes the place of part of the plastic.','A fair price, in writing, before you order. It depends on thickness, finish and quantity.'],
+bio:['Our aim is the same quality or better. It is already made on industrial lines, and you test it before you order.','It starts from a by-product of coffee roasting, so nothing is grown just to make it.','A fair price, in writing, before you order. It depends on thickness, finish and quantity.']},
+it:{
+leather:['Non siamo in concorrenza con la pelle naturale, che ha qualità tutte sue. Se ti serve una superficie uniforme su tutto il rotolo, prova la nostra prima di ordinare.','Nasce dalla silverskin del caffè, un sottoprodotto della tostatura che per lo più viene buttato. Non è fatto con pelli e arriva in rotoli uniformi.','Un prezzo giusto, scritto, prima di ordinare. Dipende da spessore, finitura e quantità.'],
+pu:['Il nostro obiettivo è la stessa qualità o migliore. Riproduciamo morbidezza, spessore e superficie, e la provi prima di ordinare.','La silverskin del caffè, un sottoprodotto della tostatura che per lo più viene buttato, prende il posto di una parte della plastica.','Un prezzo giusto, scritto, prima di ordinare. Dipende da spessore, finitura e quantità.'],
+pvc:['Il nostro obiettivo è la stessa qualità o migliore. Riproduciamo spessore, superficie e resistenza, e la provi prima di ordinare.','Non contiene PVC. La silverskin del caffè, un sottoprodotto della tostatura che per lo più viene buttato, prende il posto di una parte della plastica.','Un prezzo giusto, scritto, prima di ordinare. Dipende da spessore, finitura e quantità.'],
+bio:['Il nostro obiettivo è la stessa qualità o migliore. È già prodotto su linee industriali, e lo provi prima di ordinare.','Nasce da un sottoprodotto della tostatura del caffè, quindi non si coltiva nulla apposta per produrlo.','Un prezzo giusto, scritto, prima di ordinare. Dipende da spessore, finitura e quantità.']}};
+let matKey='pvc';
+function useMat(k){if(k)matKey=k;const t=EX[lang][matKey];['q','s','p'].forEach((x,i)=>{document.querySelector('#exp [data-x='+x+']').textContent=t[i]});document.getElementById('compare').dataset.m=document.getElementById('exp').dataset.m=matKey;
+  document.querySelectorAll('input[name=mat],input[name=mat2]').forEach(r=>{r.checked=r.value===matKey})}
+document.querySelectorAll('input[name=mat],input[name=mat2]').forEach(r=>r.addEventListener('change',()=>useMat(r.value)));useMat();window.__mat=useMat;
 
 /* scent selector */
 const scr=document.getElementById('scr'),scn=document.getElementById('scn'),scd=document.getElementById('scd'),scw=[...document.querySelectorAll('#scv .w')];
