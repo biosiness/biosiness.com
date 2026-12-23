@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Biosiness · Materials from coffee</title>
-<meta name="claude:search" content="Company website for Biosiness, an Italian maker of materials from upcycled coffee silverskin. Visitors explore textile materials (thermoset or thermoplastic), granules for 3D printing and injection moulding, a colour palette, products made with the material, sample replication, the Northern Italy production network, an investor overview and a contact form. Black-and-white editorial layout with Garamond titles between thin rules, espresso-brown photo bands, gentle motion and an English/Italian switch.">
 <meta name="description" content="Biosiness turns coffee silverskin into industrial materials: textile materials and granules. TRL 9, 40+ partner factories, 100% made in Northern Italy.">
 <meta property="og:title" content="Biosiness · Materials from coffee, made in Italy">
 <meta property="og:description" content="Textile materials and granules made with coffee silverskin. TRL 9, 40+ industrial partners, 100% made in Northern Italy.">
@@ -14,9 +13,15 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#311814">
 <link rel="icon" href="img/logo.webp">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self' mailto:; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="preload" href="fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/open-sans.woff" as="font" type="font/woff" crossorigin>
+<style>
+@font-face{font-family:"EB Garamond";font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/eb-garamond.woff2) format("woff2")}
+@font-face{font-family:"Open Sans";font-style:normal;font-weight:300 800;font-stretch:75% 100%;font-display:swap;src:url(fonts/open-sans.woff) format("woff")}
+@font-face{font-family:"Open Sans";font-style:italic;font-weight:300 800;font-stretch:75% 100%;font-display:swap;src:url(fonts/open-sans-italic.woff) format("woff")}
+</style>
 <style>
 /* VOICE: calm, premium, natural; the Biosiness brand guide (Packaging 2026) applied to the web.
    IDEA: the catalogue page brought to life: Garamond titles between 1pt rules, photos carry the brown.
@@ -71,6 +76,7 @@ p{margin:0;max-width:64ch}
 .marq i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--k);margin:0 2.2em;vertical-align:middle}
 @keyframes marq{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.ttl.reveal{--r:1;letter-spacing:.12em}.ph.reveal{clip-path:none}.ph.reveal img{transform:none}}
+@media (max-width:480px){.ttl{font-size:1.5rem;letter-spacing:.08em}.ttl.reveal,.ttl.reveal.in{letter-spacing:.08em}}
 </style>
 </head>
 <body>
@@ -84,13 +90,13 @@ p{margin:0;max-width:64ch}
 .top:not(.solid):not(.mo) .logo img{opacity:0}
 .top.solid .logo img{filter:brightness(0)}
 .nav{display:flex;gap:2px;margin-left:auto}
-.nav a{text-decoration:none;font:600 .74rem/1 var(--s);letter-spacing:.14em;text-transform:uppercase;padding:10px 12px;border-bottom:1px solid transparent;transition:border-color .2s}
+.nav a{white-space:nowrap;text-decoration:none;font:600 .74rem/1 var(--s);letter-spacing:.14em;text-transform:uppercase;padding:10px 12px;border-bottom:1px solid transparent;transition:border-color .2s}
 .nav a:hover,.nav a.on{border-bottom-color:currentColor}
 .lang{display:flex;border:1px solid currentColor}
 .lang button{font:600 .72rem/1 var(--s);letter-spacing:.12em;min-width:42px;min-height:36px;border:0;background:transparent;color:inherit;cursor:pointer}
 .lang button[aria-pressed=true]{background:currentColor}
 .lang button[aria-pressed=true] span{color:var(--k)}.top.solid .lang button[aria-pressed=true] span{color:var(--w)}
-.top .btn{min-height:40px;font-size:.72rem;border-color:currentColor;background:transparent;color:inherit}
+.top .btn{white-space:nowrap;min-height:40px;font-size:.72rem;border-color:currentColor;background:transparent;color:inherit}
 .top .btn:hover{background:currentColor}.top .btn:hover span{color:var(--k)}.top.solid .btn:hover span{color:var(--w)}
 .burger{display:none;width:44px;height:44px;border:0;background:transparent;color:inherit;cursor:pointer}
 .burger span{display:block;width:22px;height:1.5px;margin:6px auto;background:currentColor;transition:transform .3s,opacity .3s}
@@ -100,7 +106,7 @@ p{margin:0;max-width:64ch}
 .sheet a{font:500 clamp(1.6rem,7vw,2.4rem)/1.5 var(--g);text-transform:uppercase;letter-spacing:.12em;text-decoration:none}
 .sheet .btn{margin-top:24px;border-color:var(--on);background:var(--on);color:var(--esp);font:600 .8rem/1 var(--s);letter-spacing:.14em}
 .menu-open .top{color:var(--w);background:transparent;border-bottom-color:transparent}.menu-open .top .logo img{filter:none}
-@media (max-width:1060px){.nav,.top .btn{display:none}.lang{margin-left:auto}.burger{display:block}}
+@media (max-width:1240px){.top .btn{display:none}}@media (max-width:1060px){.nav,.top .btn{display:none}.lang{margin-left:auto}.burger{display:block}}
 </style>
 <div class="prog" id="prog"></div>
 <header class="top" id="top">
@@ -110,7 +116,7 @@ p{margin:0;max-width:64ch}
       <a href="#about"><span class="l-en">Material</span><span class="l-it">Materia</span></a>
       <a href="#materials"><span class="l-en">Formats</span><span class="l-it">Formati</span></a>
       <a href="#palette"><span class="l-en">Palette</span><span class="l-it">Palette</span></a>
-      <a href="#sample"><span class="l-en">Samples</span><span class="l-it">Campioni</span></a>
+      <a href="#sample"><span class="l-en">How it works</span><span class="l-it">Come funziona</span></a>
       <a href="#italy">Made in Italy</a>
       <a href="#investors"><span class="l-en">Investors</span><span class="l-it">Investitori</span></a>
       <a href="#contact"><span class="l-en">Contact</span><span class="l-it">Contatti</span></a>
@@ -127,7 +133,7 @@ p{margin:0;max-width:64ch}
   <a href="#about"><span class="l-en">Material</span><span class="l-it">Materia</span></a>
   <a href="#materials"><span class="l-en">Formats</span><span class="l-it">Formati</span></a>
   <a href="#palette">Palette</a>
-  <a href="#sample"><span class="l-en">Samples</span><span class="l-it">Campioni</span></a>
+  <a href="#sample"><span class="l-en">How it works</span><span class="l-it">Come funziona</span></a>
   <a href="#italy">Made in Italy</a>
   <a href="#investors"><span class="l-en">Investors</span><span class="l-it">Investitori</span></a>
   <a href="#contact"><span class="l-en">Contact</span><span class="l-it">Contatti</span></a>
@@ -166,7 +172,7 @@ p{margin:0;max-width:64ch}
     <p class="lede-h"><span class="l-en">We turn coffee silverskin, the thin skin a bean sheds when it is roasted, into textile materials and granules for industrial lines.</span><span class="l-it">Trasformiamo la silverskin, la sottile pellicola che il chicco perde in tostatura, in materiali tessili e granuli per le linee industriali.</span></p>
     <div class="acts">
       <a class="btn" href="#contact" data-topic="catalogue"><span class="l-en">Request the catalogue</span><span class="l-it">Richiedi il catalogo</span></a>
-      <a class="btn o" href="#investors"><span class="l-en">For investors</span><span class="l-it">Per investitori</span></a>
+      <a class="btn o" href="#sample"><span class="l-en">How it works</span><span class="l-it">Come funziona</span></a>
     </div>
   </div>
   <div class="stagebox">
@@ -200,9 +206,9 @@ p{margin:0;max-width:64ch}
     <div class="fig reveal"><span class="num">TRL <span data-count="9">9</span></span><span class="l-en">proven in industrial production</span><span class="l-it">validata in produzione industriale</span></div>
   </div></div>
   <div class="trust"><div class="wrap">
-    <span><b>3 × Fortune 500</b> &nbsp;<span class="l-en">in development with three Fortune 500 companies and 10+ clients each valued at over €1 billion</span><span class="l-it">in sviluppo con tre aziende Fortune 500 e oltre 10 clienti dal valore superiore a 1 miliardo di euro ciascuno</span></span>
+    <span><b>3 × Fortune 500</b> &nbsp;<span class="l-en">in development with three Fortune 500 companies and 5+ clients each valued at over €1 billion</span><span class="l-it">in sviluppo con tre aziende Fortune 500 e oltre 5 clienti dal valore superiore a 1 miliardo di euro ciascuno</span></span>
     <i></i>
-    <span><span class="l-en">As featured in</span><span class="l-it">Ne hanno parlato</span> <a href="#press">la Repubblica · Perfect Daily Grind · Comunicaffè · Beverfood · Polimerica</a></span>
+    <span><span class="l-en">As featured in</span><span class="l-it">Ne hanno parlato</span> <a href="#press">la Repubblica · Perfect Daily Grind · Comunicaffè · Beverfood · rePlanet · Polimerica</a></span>
   </div></div>
 </section>
 
@@ -315,7 +321,7 @@ p{margin:0;max-width:64ch}
 .head .thumb img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .head:hover .thumb img{transform:scale(1.08)}
 .head .k{display:block;font:italic .9rem var(--s);color:var(--mute)}
-.head h3{font:500 clamp(1.5rem,3vw,2.3rem)/1.15 var(--g);text-transform:uppercase;letter-spacing:.1em;margin:4px 0 6px}
+.head h3{overflow-wrap:anywhere;hyphens:auto;font:500 clamp(1.5rem,3vw,2.3rem)/1.15 var(--g);text-transform:uppercase;letter-spacing:.1em;margin:4px 0 6px}
 .head .one{display:block;color:var(--mute);font-size:.95rem;max-width:56ch}
 .plus{width:48px;height:48px;border:1px solid var(--k);position:relative;flex:none;transition:background .3s}
 .plus::before,.plus::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:1.5px;margin:-.75px 0 0 -8px;background:var(--k);transition:transform .4s cubic-bezier(.7,0,.2,1),background .3s}
@@ -600,68 +606,142 @@ p{margin:0;max-width:64ch}
 </section>
 
 <style>
-.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,88px);align-items:center}
-.sgrid .text{display:grid;gap:22px;justify-items:start}
-.sgrid .ttl{margin:0;text-align:left;border-color:var(--line-d);font-size:clamp(1.2rem,2vw,1.6rem)}
-.stage{display:grid;gap:18px}
-.pair{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px}
-.sw2{aspect-ratio:1;position:relative;overflow:hidden;transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .7s}
-.sw2.a{background:#8b8e93}
-.sw2.a::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgb(255 255 255/.08) 0 2px,transparent 2px 7px)}
-.sw2.env{background:#efe7dd}.sw2.env svg{width:100%;height:100%;display:block}
-.sw2.env .swatch{animation:slip 4.5s cubic-bezier(.6,0,.3,1) infinite}
-@keyframes slip{0%,12%{transform:translateY(-60px);opacity:0}25%{transform:translateY(-60px);opacity:1}60%,85%{transform:translateY(95px);opacity:1}100%{transform:translateY(95px);opacity:0}}
-.vs{list-style:none;margin:6px 0 4px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--line-d);width:100%}
-.vs li{display:grid;gap:4px;padding:14px 10px;text-align:center;font-size:.85rem;color:var(--on-m)}
-.vs li+li{border-left:1px solid var(--line-d)}
-.vs b{font:400 1.6rem/1 var(--g);color:var(--on)}
-.sw2.b{background:url(img/non-woven.webp) 70% 30%/260%;filter:grayscale(1) brightness(1.5) blur(6px);transform:scale(.92)}
-.sw2 label{position:absolute;left:0;bottom:0;padding:6px 10px;background:rgb(0 0 0/.55);font-size:.78rem;letter-spacing:.06em;color:var(--w)}
-.arrow{font:400 1.6rem var(--g);opacity:.7}
-.stage[data-s="1"] .sw2.b{filter:grayscale(.6) brightness(1.2) blur(2px);transform:scale(.97)}
-.stage[data-s="2"] .sw2.b{filter:none;transform:none}
-.stage[data-s="0"] .sw2.a{transform:scale(1.03)}
-.ssteps{list-style:none;margin:0;padding:0;display:grid;border-top:1px solid var(--line-d)}
-.ssteps button{width:100%;display:grid;grid-template-columns:48px 1fr;gap:16px;align-items:start;text-align:left;padding:16px 0;border:0;border-bottom:1px solid var(--line-d);background:transparent;color:inherit;font:inherit;cursor:pointer;opacity:.6;transition:opacity .3s}
-.ssteps button[aria-current=step]{opacity:1}
-.ssteps b{font:400 2rem/1 var(--g)}
-.ssteps strong{display:block;font:700 1rem/1.4 var(--s)}
-.ssteps small{display:block;font-size:.92rem;color:var(--on-m);margin-top:3px}
-.bar{height:1px;background:var(--line-d);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--on)}
-.bar.run i{animation:fill 4.5s linear forwards}@keyframes fill{to{width:100%}}
-@media (max-width:860px){.sgrid{grid-template-columns:1fr}}
+.how .ttl{border-color:var(--line-d);margin-bottom:24px}
+.how .claim{margin:0 auto;text-align:center;max-width:34ch;text-wrap:balance}
+.who{list-style:none;margin:clamp(32px,4vw,52px) 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:1px solid var(--line-d)}
+.who li+li{border-left:1px solid var(--line-d)}
+.who a{display:grid;align-content:start;gap:6px;padding:16px 14px 18px;min-height:48px;text-decoration:none;position:relative;height:100%}
+.who a>span{font:400 clamp(1.3rem,2vw,1.7rem)/1.15 var(--g)}
+.who small{font:600 .82rem/1.3 var(--s);color:var(--on-m)}
+.who .you{background:var(--on);color:var(--esp)}.who .you small{color:var(--cuoio)}
+.who a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:#b87a46;transform:scaleX(0);transform-origin:0 50%;transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.who a.on::after{transform:none}
+.how .story{margin-top:clamp(40px,5vw,72px);grid-template-columns:1.15fr .85fr}
+.how .frame{background:#22100d}
+.how .chapters li{border-top-color:var(--line-d);opacity:.45;padding:clamp(44px,10vh,104px) 0}
+.how .chapters li:first-child{border-top-color:var(--line-d)}
+.how .chapters li.on{opacity:1}
+.how .chapters p:not(.sub){color:var(--on-m);max-width:46ch}
+.tag{display:flex;align-items:center;gap:14px;font:400 2rem/1 var(--g)}
+.tag i{font:600 .82rem/1 var(--s);padding:8px 12px;border:1px solid var(--line-d)}
+.tag i.y{background:var(--on);color:var(--esp);border-color:var(--on)}
+.gp{margin:6px 0 0;display:grid;border-top:1px solid var(--line-d)}
+.gp div{display:grid;grid-template-columns:6.2em 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line-d)}
+.gp dt{color:var(--on-m)}.gp dd{margin:0;font-weight:600}
+.fr .lb{position:absolute;padding:7px 11px;background:var(--cream);color:var(--esp);font:600 .86rem/1.1 var(--s);white-space:nowrap}
+.fr svg.pt{position:absolute;inset:0;width:100%;height:100%}
+.fr svg.pt path{fill:none;stroke:var(--cream);stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-dasharray:200;stroke-dashoffset:200;transition:stroke-dashoffset 1s .5s}
+.fr svg.pt .dk{stroke:var(--esp);stroke-width:4}
+.fr svg.pt circle{fill:var(--cream);stroke:var(--esp);stroke-width:1.2;vector-effect:non-scaling-stroke}
+.fr.on svg.pt path{stroke-dashoffset:0}
+.two{display:grid;grid-template-columns:1fr 1fr;height:100%;gap:2px}
+.two>div{position:relative;overflow:hidden}
+.two>div+div{clip-path:inset(0 100% 0 0);transition:clip-path 1.6s .5s cubic-bezier(.7,0,.2,1)}
+.fr.on .two>div+div{clip-path:inset(0)}
+.offer{position:absolute;left:5%;bottom:6%;width:min(54%,300px);background:var(--cream);color:var(--esp);border:1px solid var(--esp);padding:14px 16px}
+.offer b{display:block;font:500 clamp(1.1rem,2vw,1.6rem)/1.1 var(--g);padding-bottom:8px;border-bottom:1px solid var(--esp);margin-bottom:6px}
+.offer span.r{display:block;font:400 clamp(.78rem,1.1vw,.95rem)/1.75 var(--s)}
+.again{display:grid;grid-template-columns:1fr auto;gap:24px 48px;align-items:center;margin-top:clamp(32px,4vw,56px);padding-top:28px;border-top:1px solid var(--on)}
+.again p{font:400 clamp(1.25rem,2vw,1.6rem)/1.4 var(--g);max-width:52ch}
+@media (max-width:860px){
+.who{grid-template-columns:repeat(3,minmax(0,1fr))}.who li:nth-child(4){border-left:0}.who li:nth-child(n+4){border-top:1px solid var(--line-d)}.who a{padding:12px 10px 16px}
+.how .story{grid-template-columns:minmax(0,1fr)}.how .frame{aspect-ratio:4/3}.how .chapters li{padding:34px 0}.how .chapters li:first-child{border-top:0}
+.fr .lb{padding:6px 9px;font-size:.8rem}.how .fcount{font-size:1.4rem;padding:9px 12px}.offer{padding:10px 12px}
+.again{grid-template-columns:1fr}.again .btn{justify-self:start}}
+@media (prefers-reduced-motion:reduce){.fr svg.pt path{stroke-dashoffset:0}.two>div+div{clip-path:none}}
+.scent{background:var(--cream);border-bottom:1px solid var(--grey)}
+.scg{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,88px);align-items:center;max-width:1040px;margin:0 auto}
+.scv{background:var(--w);border:1px solid var(--grey);aspect-ratio:4/3}
+.scv svg{width:100%;height:100%;display:block}
+.scv .w{fill:none;stroke:#8e6048;stroke-width:5;stroke-linecap:round;opacity:.1;transition:opacity .4s}
+.scv .w.on{opacity:1}
+.scv .w.on path{animation:none}
+.sct{display:grid;gap:18px}
+.sct output{display:block;font:500 clamp(2rem,4vw,3rem)/1.05 var(--g);color:var(--esp)}
+.sct p{color:var(--mute)}
+.sct input[type=range]{width:100%;height:44px;margin:0;accent-color:#311814;cursor:pointer}
+.sct .ends{display:flex;justify-content:space-between;font-size:.88rem;color:var(--mute);margin-top:-14px}
+@media (max-width:760px){.scg{grid-template-columns:minmax(0,1fr)}}
+.cmpw{overflow-x:auto;max-width:1100px;margin:0 auto;border-top:1px solid var(--k)}
+.cmp{width:100%;min-width:720px;border-collapse:collapse;font-size:.96rem;text-align:left}
+.cmp th,.cmp td{padding:14px 18px;border-bottom:1px solid var(--grey);vertical-align:top}
+.cmp thead th{font:500 1.2rem/1.2 var(--g)}
+.cmp tbody th{font:700 .9rem/1.5 var(--s);width:20%;padding-left:0}
+.cmp td{color:var(--mute)}
+.cmp .us{background:var(--esp);color:var(--on);border-bottom-color:rgb(246 241 236/.28)}
+.cmpn{margin:22px auto 0;text-align:center;color:var(--mute);font-size:.92rem}
 </style>
-<section id="sample" class="band dark">
-  <div class="wrap sgrid">
-    <div class="text reveal">
-      <h2 class="ttl"><span class="l-en">Sample replication</span><span class="l-it">Replica del campione</span></h2>
-      <p class="claim"><span class="l-en">Put the material you use today in an envelope. We send back a coffee-based twin.</span><span class="l-it">Metti in una busta il materiale che usi oggi. Ti rimandiamo il suo gemello a base di caffè.</span></p>
-      <p class="lede l-en">PVC, PU, synthetic leather or animal leather: whatever you use now, we match its look, strength and quality. The difference is that ours is more sustainable and 100% made in Italy.</p>
-      <p class="lede l-it">PVC, PU, similpelle o pelle animale: qualunque materiale usi oggi, ne riproduciamo aspetto, resistenza e qualità. La differenza è che il nostro è più sostenibile e 100% made in Italy.</p>
-      <ul class="vs">
-        <li><b><span class="l-en">Same</span><span class="l-it">Uguale</span></b><span class="l-en">look, strength and quality</span><span class="l-it">aspetto, resistenza e qualità</span></li>
-        <li><b><span class="l-en">Better</span><span class="l-it">Meglio</span></b><span class="l-en">more sustainable, made from coffee</span><span class="l-it">più sostenibile, fatto con il caffè</span></li>
-        <li><b>100%</b><span class="l-en">made in Italy</span><span class="l-it">made in Italy</span></li>
-      </ul>
-      <a class="btn" href="#contact" data-topic="sample"><span class="l-en">Send us your sample</span><span class="l-it">Inviaci il tuo campione</span></a>
-    </div>
-    <div class="stage reveal" id="stage" data-s="0">
-      <div class="pair" aria-hidden="true">
-        <div class="sw2 env"><svg viewBox="0 0 400 400" aria-hidden="true"><defs><pattern id="pvc" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#8b8e93"/><rect width="2" height="8" fill="#9da0a5"/></pattern></defs>
-<rect x="50" y="190" width="300" height="170" fill="#b08a60"/>
-<g class="swatch"><rect x="110" y="70" width="180" height="190" fill="url(#pvc)" stroke="#6f7277" stroke-width="2"/><text x="200" y="110" text-anchor="middle" font-family="Open Sans,sans-serif" font-size="15" font-weight="700" fill="#fff" letter-spacing="2">PVC · PU</text><text x="200" y="132" text-anchor="middle" font-family="Open Sans,sans-serif" font-size="13" fill="#fff"><tspan class="l-en">leather · synthetics</tspan><tspan class="l-it">pelle · sintetici</tspan></text></g>
-<path d="M50 230 L200 300 L350 230 L350 360 L50 360 Z" fill="#d1ad80"/><path d="M50 360 L170 285 M350 360 L230 285" stroke="#b08a60" stroke-width="2" fill="none"/>
-<rect x="180" y="316" width="160" height="36" fill="#fcfcfc"/><text x="260" y="330" text-anchor="middle" font-family="Open Sans,sans-serif" font-size="9" fill="#311814" letter-spacing="1"><tspan class="l-en">TO</tspan><tspan class="l-it">A</tspan></text><text x="260" y="345" text-anchor="middle" font-family="EB Garamond,serif" font-size="12" fill="#311814" letter-spacing="1" textLength="144" lengthAdjust="spacingAndGlyphs">BIOSINESS · MILANO</text></svg><label><span class="l-en">Your sample</span><span class="l-it">Il tuo campione</span></label></div>
-        <span class="arrow">→</span>
-        <div class="sw2 b"><label><span class="l-en">Our replica · from coffee</span><span class="l-it">La nostra replica · dal caffè</span></label></div>
+<section id="sample" class="band dark how">
+  <div class="wrap">
+    <h2 class="ttl reveal"><span class="l-en">How it works</span><span class="l-it">Come funziona</span></h2>
+    <p class="claim reveal"><span class="l-en">Send us the material you use today. We make it again with coffee, and you try it before you order.</span><span class="l-it">Mandaci il materiale che usi oggi. Lo rifacciamo con il caffè, e tu lo provi prima di ordinare.</span></p>
+    <ol class="who reveal" id="who">
+      <li><a href="#how-1" class="you"><span><span class="l-en">You send</span><span class="l-it">Tu mandi</span></span><small><span class="l-en">Your material today</span><span class="l-it">Il tuo materiale di oggi</span></small></a></li>
+      <li><a href="#how-2"><span><span class="l-en">We check</span><span class="l-it">Noi verifichiamo</span></span><small><span class="l-en">What we can match</span><span class="l-it">Che cosa possiamo rifare</span></small></a></li>
+      <li><a href="#how-3"><span><span class="l-en">We make</span><span class="l-it">Noi realizziamo</span></span><small><span class="l-en">Your version, with coffee</span><span class="l-it">La tua versione, con il caffè</span></small></a></li>
+      <li><a href="#how-4" class="you"><span><span class="l-en">You try</span><span class="l-it">Tu provi</span></span><small><span class="l-en">On a real product</span><span class="l-it">Su un prodotto vero</span></small></a></li>
+      <li><a href="#how-5" class="you"><span><span class="l-en">You decide</span><span class="l-it">Tu decidi</span></span><small><span class="l-en">With a written offer</span><span class="l-it">Con un’offerta scritta</span></small></a></li>
+      <li><a href="#how-6"><span><span class="l-en">We produce</span><span class="l-it">Noi produciamo</span></span><small><span class="l-en">In Northern Italy</span><span class="l-it">Nel Nord Italia</span></small></a></li>
+    </ol>
+    <div class="story" id="how">
+      <div class="frame" aria-hidden="true">
+        <div class="fr on"><img src="img/s/how_piece.webp" alt="" loading="lazy" width="1400" height="1050"></div>
+        <div class="fr"><img src="img/s/how_check.webp" alt="" loading="lazy" width="1400" height="1050">
+          <svg class="pt" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><path class="dk" d="M36 34 L128 74"/><path d="M36 34 L128 74"/><path class="dk" d="M330 40 L286 122"/><path d="M330 40 L286 122"/><path class="dk" d="M44 212 L106 194"/><path d="M44 212 L106 194"/><path class="dk" d="M44 266 L168 240"/><path d="M44 266 L168 240"/><circle cx="128" cy="74" r="4"/><circle cx="286" cy="122" r="4"/><circle cx="106" cy="194" r="4"/><circle cx="168" cy="240" r="4"/></svg>
+          <span class="lb" style="left:5%;top:8%"><span class="l-en">Colour</span><span class="l-it">Colore</span></span><span class="lb" style="right:7%;top:9%"><span class="l-en">Surface</span><span class="l-it">Superficie</span></span><span class="lb" style="left:3%;top:68%"><span class="l-en">Backing</span><span class="l-it">Supporto</span></span><span class="lb" style="left:3%;top:86%"><span class="l-en">Thickness</span><span class="l-it">Spessore</span></span></div>
+        <div class="fr"><div class="two"><div><img src="img/s/how_skin.webp" alt="" loading="lazy" width="720" height="1080"><span class="lb" style="left:0;bottom:0"><span class="l-en">Coffee silverskin</span><span class="l-it">Silverskin del caffè</span></span></div><div><img src="img/s/how_twin.webp" alt="" loading="lazy" width="720" height="1080"><span class="lb" style="left:0;bottom:0"><span class="l-en">Your version</span><span class="l-it">La tua versione</span></span></div></div></div>
+        <div class="fr"><img src="img/s/how_test.webp" alt="" loading="lazy" width="1400" height="1050"></div>
+        <div class="fr"><img src="img/s/how_offer.webp" alt="" loading="lazy" width="1400" height="1050"><div class="offer"><b><span class="l-en">Your offer</span><span class="l-it">La tua offerta</span></b><span class="r l-en">Price per m²</span><span class="r l-it">Prezzo al m²</span><span class="r l-en">Quantity</span><span class="r l-it">Quantità</span><span class="r l-en">Delivery date</span><span class="r l-it">Data di consegna</span></div></div>
+        <div class="fr"><img src="img/s/how_rolls.webp" alt="" loading="lazy" width="1400" height="1050"><span class="lb" style="left:0;bottom:0"><span class="l-en">Made in Northern Italy</span><span class="l-it">Prodotto nel Nord Italia</span></span></div>
+        <span class="fcount">1/6</span>
       </div>
-      <div class="bar" id="sbar"><i></i></div>
-      <ol class="ssteps" id="ssteps">
-        <li><button type="button" aria-current="step"><b>1</b><span><strong><span class="l-en">You post us a piece</span><span class="l-it">Ci spedisci un pezzo</span></strong><small><span class="l-en">A swatch of what you use today: PVC, PU, synthetic or animal leather, or a moulded part.</span><span class="l-it">Un campione di ciò che usi oggi: PVC, PU, similpelle o pelle animale, o una parte stampata.</span></small></span></button></li>
-        <li><button type="button"><b>2</b><span><strong><span class="l-en">We replicate it</span><span class="l-it">Lo replichiamo</span></strong><small><span class="l-en">Colour, surface effect, thickness and backing, matched with our own material.</span><span class="l-it">Colore, effetto superficie, spessore e supporto, riprodotti con il nostro materiale.</span></small></span></button></li>
-        <li><button type="button"><b>3</b><span><strong><span class="l-en">You test our version</span><span class="l-it">Testi la nostra versione</span></strong><small><span class="l-en">Same strength and quality, more sustainable, 100% made in Italy. You evaluate it before production.</span><span class="l-it">Stessa resistenza e qualità, più sostenibile, 100% made in Italy. La valuti prima della produzione.</span></small></span></button></li>
+      <ol class="chapters">
+        <li id="how-1" class="on"><span class="tag">1<i class="y"><span class="l-en">You</span><span class="l-it">Tu</span></i></span><p class="sub"><span class="l-en">Send us a piece</span><span class="l-it">Mandaci un pezzo</span></p><p class="l-en">A piece of the material you use today, A4 size or bigger: natural leather, PU, PVC, fabric or a moulded plastic part. Tell us which product it is for and what it must never do.</p><p class="l-it">Un pezzo del materiale che usi oggi, almeno formato A4: pelle naturale, PU, PVC, tessuto o un componente stampato in plastica. Dicci per quale prodotto è e che cosa non deve mai fare.</p><dl class="gp"><div><dt><span class="l-en">You pay</span><span class="l-it">Paghi</span></dt><dd><span class="l-en">Only the postage</span><span class="l-it">Solo la spedizione</span></dd></div></dl></li>
+        <li id="how-2"><span class="tag">2<i><span class="l-en">We</span><span class="l-it">Noi</span></i></span><p class="sub"><span class="l-en">We check what we can match</span><span class="l-it">Verifichiamo che cosa possiamo rifare</span></p><p class="l-en">We look at colour, surface, thickness, backing and strength. Then we tell you what will be the same and what will be different.</p><p class="l-it">Guardiamo colore, superficie, spessore, supporto e resistenza. Poi ti diciamo che cosa sarà uguale e che cosa sarà diverso.</p><dl class="gp"><div><dt><span class="l-en">You get</span><span class="l-it">Ricevi</span></dt><dd><span class="l-en">A clear answer and the price of your sample</span><span class="l-it">Una risposta chiara e il prezzo del tuo campione</span></dd></div><div><dt><span class="l-en">You pay</span><span class="l-it">Paghi</span></dt><dd><span class="l-en">Nothing</span><span class="l-it">Niente</span></dd></div></dl></li>
+        <li id="how-3"><span class="tag">3<i><span class="l-en">We</span><span class="l-it">Noi</span></i></span><p class="sub"><span class="l-en">We make your version</span><span class="l-it">Realizziamo la tua versione</span></p><p class="l-en">We make it with coffee silverskin and send it to you. Flat materials become our textile material. Moulded parts are made from our granules.</p><p class="l-it">La realizziamo con la silverskin del caffè e te la mandiamo. I materiali piani diventano il nostro materiale tessile. I componenti stampati si fanno con i nostri granuli.</p><dl class="gp"><div><dt><span class="l-en">You get</span><span class="l-it">Ricevi</span></dt><dd><span class="l-en">A sample made only for you</span><span class="l-it">Un campione fatto solo per te</span></dd></div><div><dt><span class="l-en">You pay</span><span class="l-it">Paghi</span></dt><dd><span class="l-en">The sample, at the price you accepted</span><span class="l-it">Il campione, al prezzo che hai accettato</span></dd></div></dl></li>
+        <li id="how-4"><span class="tag">4<i class="y"><span class="l-en">You</span><span class="l-it">Tu</span></i></span><p class="sub"><span class="l-en">You try it</span><span class="l-it">Lo provi</span></p><p class="l-en">Cut it, sew it, bend it. Make a real product with it. Then tell us what to change.</p><p class="l-it">Taglialo, cucilo, piegalo. Facci un prodotto vero. Poi dicci che cosa cambiare.</p><dl class="gp"><div><dt><span class="l-en">You get</span><span class="l-it">Ricevi</span></dt><dd><span class="l-en">The changes you ask for, where they are possible</span><span class="l-it">Le modifiche che chiedi, dove sono possibili</span></dd></div><div><dt><span class="l-en">You pay</span><span class="l-it">Paghi</span></dt><dd><span class="l-en">Only a second sample, if you need one. You’ll know its price first</span><span class="l-it">Solo un secondo campione, se ti serve. Sai prima quanto costa</span></dd></div></dl></li>
+        <li id="how-5"><span class="tag">5<i class="y"><span class="l-en">You</span><span class="l-it">Tu</span></i></span><p class="sub"><span class="l-en">You decide</span><span class="l-it">Decidi tu</span></p><p class="l-en">When the sample is right, we send you a written offer based on it. If it is not for you, you stop here.</p><p class="l-it">Quando il campione va bene, ti mandiamo un’offerta scritta basata su quello. Se non fa per te, ti fermi qui.</p><dl class="gp"><div><dt><span class="l-en">You get</span><span class="l-it">Ricevi</span></dt><dd><span class="l-en">Price, quantity and delivery date</span><span class="l-it">Prezzo, quantità e data di consegna</span></dd></div><div><dt><span class="l-en">You pay</span><span class="l-it">Paghi</span></dt><dd><span class="l-en">Nothing until you order</span><span class="l-it">Niente finché non ordini</span></dd></div></dl></li>
+        <li id="how-6"><span class="tag">6<i><span class="l-en">We</span><span class="l-it">Noi</span></i></span><p class="sub"><span class="l-en">We produce it</span><span class="l-it">Produciamo</span></p><p class="l-en">Our partner factories in Northern Italy make your order. We compare it with the sample you approved.</p><p class="l-it">Le nostre fabbriche partner nel Nord Italia producono il tuo ordine. Lo confrontiamo con il campione che hai approvato.</p><dl class="gp"><div><dt><span class="l-en">You get</span><span class="l-it">Ricevi</span></dt><dd><span class="l-en">Rolls or granules, ready for your line</span><span class="l-it">Rotoli o granuli, pronti per la tua linea</span></dd></div><div><dt><span class="l-en">You pay</span><span class="l-it">Paghi</span></dt><dd><span class="l-en">Your order</span><span class="l-it">Il tuo ordine</span></dd></div></dl></li>
       </ol>
     </div>
+    <div class="again reveal"><p><span class="l-en">Need more? We keep your recipe, so a repeat order goes straight to production. For a new product, start again from step 1.</span><span class="l-it">Te ne serve ancora? Conserviamo la tua ricetta, quindi un riordino va direttamente in produzione. Per un nuovo prodotto si riparte dal passo 1.</span></p><a class="btn" href="#contact" data-topic="sample"><span class="l-en">Send us your sample</span><span class="l-it">Inviaci il tuo campione</span></a></div>
+  </div>
+</section>
+
+<section id="scent" class="band scent">
+  <div class="wrap">
+    <h2 class="ttl reveal"><span class="l-en">Coffee scent, as much as you want</span><span class="l-it">Aroma di caffè, quanto ne vuoi</span></h2>
+    <div class="scg reveal">
+      <div class="scv" aria-hidden="true"><svg viewBox="0 0 480 360" id="scv"><rect x="90" y="236" width="300" height="70" fill="#6d4a35"/><path d="M90 236 L122 212 H422 L390 236 Z" fill="#8e6048"/><path d="M390 236 L422 212 V282 L390 306 Z" fill="#4d3224"/>
+        <path class="w" d="M256 192 C240 170 272 152 256 130 S272 92 256 70"/><path class="w" d="M210 192 C194 172 226 156 210 136 S226 104 210 86"/><path class="w" d="M302 192 C286 172 318 156 302 136 S318 104 302 86"/><path class="w" d="M164 192 C150 176 178 162 164 146 S178 120 164 106"/><path class="w" d="M348 192 C334 176 362 162 348 146 S362 120 348 106"/></svg></div>
+      <div class="sct">
+        <output id="scn" for="scr">Medium</output>
+        <p id="scd"></p>
+        <div><label for="scr" class="sub"><span class="l-en">Move to choose the intensity</span><span class="l-it">Sposta per scegliere l’intensità</span></label><input type="range" id="scr" min="0" max="5" step="1" value="3"></div>
+        <div class="ends"><span class="l-en">No scent</span><span class="l-it">Nessun aroma</span><span class="l-en">Strongest</span><span class="l-it">Massimo</span></div>
+        <p><span class="l-en">The scent comes from the coffee in the material. Some products should not smell of anything, so you can also have it neutral. We send you the levels to smell before you choose.</span><span class="l-it">L’aroma viene dal caffè nel materiale. Alcuni prodotti non devono avere odore, quindi puoi averlo anche neutro. Ti mandiamo le intensità da annusare prima di scegliere.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="compare" class="band">
+  <div class="wrap">
+    <h2 class="ttl reveal"><span class="l-en">How it compares with what you use</span><span class="l-it">A confronto con ciò che usi oggi</span></h2>
+    <div class="cmpw reveal" tabindex="0" role="region" aria-label="Material comparison">
+      <table class="cmp">
+        <thead><tr><td></td><th scope="col" class="us">Biosiness</th><th scope="col"><span class="l-en">PU and PVC synthetics</span><span class="l-it">Sintetici in PU e PVC</span></th><th scope="col"><span class="l-en">Natural leather</span><span class="l-it">Pelle naturale</span></th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><span class="l-en">Made from</span><span class="l-it">Fatto con</span></th><td class="us"><span class="l-en">Coffee silverskin and a polymer binder</span><span class="l-it">Silverskin del caffè e un legante polimerico</span></td><td><span class="l-en">Plastics, usually on a textile backing</span><span class="l-it">Plastiche, di solito su un supporto tessile</span></td><td><span class="l-en">Tanned animal hides</span><span class="l-it">Pelli animali conciate</span></td></tr>
+          <tr><th scope="row"><span class="l-en">How it arrives</span><span class="l-it">Come arriva</span></th><td class="us"><span class="l-en">Rolls of even width</span><span class="l-it">Rotoli di larghezza uniforme</span></td><td><span class="l-en">Rolls of even width</span><span class="l-it">Rotoli di larghezza uniforme</span></td><td><span class="l-en">Single hides with irregular edges</span><span class="l-it">Pelli singole con bordi irregolari</span></td></tr>
+          <tr><th scope="row"><span class="l-en">Surface</span><span class="l-it">Superficie</span></th><td class="us"><span class="l-en">Even, 500+ effects</span><span class="l-it">Uniforme, oltre 500 effetti</span></td><td><span class="l-en">Even, many effects</span><span class="l-it">Uniforme, molti effetti</span></td><td><span class="l-en">Natural marks, each hide is different</span><span class="l-it">Segni naturali, ogni pelle è diversa</span></td></tr>
+          <tr><th scope="row"><span class="l-en">Thickness</span><span class="l-it">Spessore</span></th><td class="us"><span class="l-en">0.1 to 6 mm, to order</span><span class="l-it">Da 0,1 a 6 mm, su richiesta</span></td><td><span class="l-en">Depends on the supplier</span><span class="l-it">Dipende dal fornitore</span></td><td><span class="l-en">Depends on the hide and how it is split</span><span class="l-it">Dipende dalla pelle e dalla spaccatura</span></td></tr>
+          <tr><th scope="row"><span class="l-en">Scent</span><span class="l-it">Odore</span></th><td class="us"><span class="l-en">Coffee in five levels, or none</span><span class="l-it">Caffè in cinque intensità, o nessuno</span></td><td><span class="l-en">Depends on the product</span><span class="l-it">Dipende dal prodotto</span></td><td><span class="l-en">Leather</span><span class="l-it">Cuoio</span></td></tr>
+          <tr><th scope="row"><span class="l-en">Where we make it</span><span class="l-it">Dove si produce</span></th><td class="us"><span class="l-en">Northern Italy</span><span class="l-it">Nord Italia</span></td><td><span class="l-en">Depends on the supplier</span><span class="l-it">Dipende dal fornitore</span></td><td><span class="l-en">Depends on the tannery</span><span class="l-it">Dipende dalla conceria</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="cmpn reveal"><span class="l-en">General comparison between types of material, not between companies. For a precise one, send us your sample.</span><span class="l-it">Confronto generale tra tipi di materiale, non tra aziende. Per uno preciso, mandaci il tuo campione.</span></p>
   </div>
 </section>
 
@@ -750,6 +830,7 @@ p{margin:0;max-width:64ch}
       <a class="pr reveal" href="https://perfectdailygrind.com/2026/11/coffee-news-recap-20-november-2026/" target="_blank" rel="noopener"><span class="po">Perfect Daily Grind</span><span class="ph2"><span class="l-en">Simonelli Group partners with us to turn coffee silverskin into biomaterials</span><span class="l-it">Simonelli Group avvia con noi un progetto sui biomateriali dalla silverskin</span></span><span class="pd">Nov 2026</span><span class="pa" aria-hidden="true">↗</span></a>
       <a class="pr reveal" href="https://www.comunicaffe.com/simonelli-group-teams-up-with-biosyness-to-explore-new-uses-for-coffee-silverskin/" target="_blank" rel="noopener"><span class="po">Comunicaffè</span><span class="ph2"><span class="l-en">After the S4S programme, Simonelli Group starts R&amp;D with us</span><span class="l-it">Dopo il programma S4S, Simonelli Group avvia la R&amp;S con noi</span></span><span class="pd">Nov 2026</span><span class="pa" aria-hidden="true">↗</span></a>
       <a class="pr reveal" href="https://www.beverfood.com/simonelli-group-s4s-biosyness-silverskin-biomateriali/" target="_blank" rel="noopener"><span class="po">Beverfood</span><span class="ph2"><span class="l-en">Components, packaging and 3D printing: the Simonelli Group project</span><span class="l-it">Componenti, packaging e stampa 3D: il progetto con Simonelli Group</span></span><span class="pd">Nov 2026</span><span class="pa" aria-hidden="true">↗</span></a>
+      <div class="pr reveal"><span class="po">rePlanet</span><span class="ph2"><span class="l-en">Print feature on Biosiness and coffee silverskin</span><span class="l-it">Articolo in stampa su Biosiness e la silverskin del caffè</span></span><span class="pd">2026</span><span class="pa" aria-hidden="true"></span></div>
       <a class="pr reveal" href="https://www.comunicaffe.it/dalla-pellicola-del-caffe-ai-biomateriali-la-silverskin-apre-nuove-prospettive-per-leconomia-circolare/" target="_blank" rel="noopener"><span class="po">Comunicaffè</span><span class="ph2"><span class="l-en">How we turn a roasting by-product into materials for furniture, automotive and design</span><span class="l-it">Come trasformiamo un sottoprodotto della tostatura in materiali per arredo, automotive e design</span></span><span class="pd">Jul 2026</span><span class="pa" aria-hidden="true">↗</span></a>
       <a class="pr reveal" href="https://www.repubblica.it/green-and-blue/2025/09/25/news/pelle_vegana_dagli_scarti_del_caffe-424870767/" target="_blank" rel="noopener"><span class="po">la Repubblica · Green&amp;Blue</span><span class="ph2"><span class="l-en">Coffee by-products as a new material for industry</span><span class="l-it">Gli scarti del caffè come nuovo materiale per l’industria</span></span><span class="pd">Sep 2025</span><span class="pa" aria-hidden="true">↗</span></a>
       <a class="pr reveal" href="https://polimerica.it/articolo.asp?id=32327" target="_blank" rel="noopener"><span class="po">Polimerica</span><span class="ph2"><span class="l-en">Where it started: our first coffee-based formulation</span><span class="l-it">Dove tutto è iniziato: la nostra prima formulazione a base di caffè</span></span><span class="pd">Aug 2024</span><span class="pa" aria-hidden="true">↗</span></a>
@@ -766,7 +847,7 @@ p{margin:0;max-width:64ch}
     </div>
     <div class="cards">
       <div class="card reveal"><span class="num">TRL 9</span><h3><span class="l-en">Proven in production</span><span class="l-it">Validata in produzione</span></h3><p class="l-en">Already made on industrial lines, ready today for accessories and secondary packaging.</p><p class="l-it">Già prodotta su linee industriali, pronta oggi per accessori e packaging secondario.</p></div>
-      <div class="card reveal"><span class="num">3 × F500</span><h3><span class="l-en">Fortune 500 clients</span><span class="l-it">Clienti Fortune 500</span></h3><p class="l-en">In development with three Fortune 500 companies and more than 10 clients each valued at over €1 billion.</p><p class="l-it">In sviluppo con tre aziende Fortune 500 e oltre 10 clienti dal valore superiore a 1 miliardo di euro ciascuno.</p></div>
+      <div class="card reveal"><span class="num">3 × F500</span><h3><span class="l-en">Fortune 500 clients</span><span class="l-it">Clienti Fortune 500</span></h3><p class="l-en">In development with three Fortune 500 companies and more than 5 clients each valued at over €1 billion.</p><p class="l-it">In sviluppo con tre aziende Fortune 500 e oltre 5 clienti dal valore superiore a 1 miliardo di euro ciascuno.</p></div>
       <div class="card reveal"><span class="num">2M+ m</span><h3><span class="l-en">Annual capacity</span><span class="l-it">Capacità annua</span></h3><p class="l-en">Linear metres a year through our partner network, with no capital tied up in plants.</p><p class="l-it">Metri lineari all’anno tramite la rete di partner, senza capitale immobilizzato in impianti.</p></div>
       <div class="card reveal"><span class="num">40+</span><h3><span class="l-en">Industrial partners</span><span class="l-it">Partner industriali</span></h3><p class="l-en">An asset-light model across Northern Italy, built to be repeated in new regions.</p><p class="l-it">Un modello asset-light tra Piemonte, Lombardia e Veneto.</p></div>
       <div class="card reveal"><span class="num">€100M</span><h3><span class="l-en">Our objective</span><span class="l-it">Il nostro obiettivo</span></h3><p class="l-en">A €100M business built on only a share of the silverskin already available. Then, the next biomaterials.</p><p class="l-it">Un business da 100 milioni di euro con solo una parte della silverskin già disponibile. Poi, i prossimi biomateriali.</p></div>
@@ -782,6 +863,8 @@ p{margin:0;max-width:64ch}
       <a class="btn" href="#contact" data-topic="investor"><span class="l-en">Request the investor deck</span><span class="l-it">Richiedi l’investor deck</span></a>
       <a class="btn o" href="https://www.linkedin.com/in/alireza-mansouri-bioe" target="_blank" rel="noopener"><span class="l-en">Talk to the founder</span><span class="l-it">Parla con il fondatore</span></a>
     </div>
+    <style>.idisc{margin-top:28px;max-width:760px;font-size:.78rem;line-height:1.55;color:var(--on-m)}</style>
+    <p class="idisc reveal"><span class="l-en">This section is for information only. It is not an offer to sell, or a solicitation to buy, shares or other financial instruments. Objectives and roadmap are forward-looking and not guaranteed.</span><span class="l-it">Questa sezione ha finalità esclusivamente informative. Non costituisce offerta di vendita né sollecitazione all’acquisto di quote o altri strumenti finanziari. Obiettivi e roadmap sono previsioni e non sono garantiti.</span></p>
   </div>
 </section>
 
@@ -826,7 +909,7 @@ form .btn{justify-self:start}
           <div><dt><span class="l-en">Status</span><span class="l-it">Qualifica</span></dt><dd>Startup innovativa 2024</dd></div>
           <div><dt><span class="l-en">VAT no.</span><span class="l-it">P. IVA</span></dt><dd>IT 13880700961</dd></div>
           <div><dt><span class="l-en">Executive office</span><span class="l-it">Sede operativa</span></dt><dd>20134 Milano (MI)</dd></div>
-          <div><dt><span class="l-en">Registered office</span><span class="l-it">Sede legale</span></dt><dd>20094 Corsico (MI)</dd></div>
+          <div><dt><span class="l-en">Registered office</span><span class="l-it">Sede legale</span></dt><dd>Via Brunelleschi 4, 20094 Corsico (MI)</dd></div>
         </dl>
       </div>
       <form id="form" class="reveal" novalidate>
@@ -846,7 +929,7 @@ form .btn{justify-self:start}
         </div>
         <div class="field"><label for="f-msg"><span class="l-en">Message</span><span class="l-it">Messaggio</span></label><textarea id="f-msg" rows="3"></textarea></div>
         <button class="btn" type="submit"><span class="l-en">Write the email</span><span class="l-it">Scrivi l’email</span></button>
-        <p class="note"><span class="l-en">This opens your email app with everything filled in, addressed to info@biosiness.com.</span><span class="l-it">Si apre la tua app email già compilata, indirizzata a info@biosiness.com.</span></p>
+        <p class="note"><span class="l-en">This opens your email app with everything filled in, addressed to info@biosiness.com. Nothing is sent or stored by this website. How we handle your email: <a href="privacy/">privacy policy</a>.</span><span class="l-it">Si apre la tua app email già compilata, indirizzata a info@biosiness.com. Questo sito non invia né conserva alcun dato. Come trattiamo la tua email: <a href="privacy/">informativa privacy</a>.</span></p>
       </form>
     </div>
   </div>
@@ -866,8 +949,8 @@ footer a{color:var(--mute)}footer a:hover{color:var(--k)}
     <div class="frow">
       <img src="img/logo.webp" alt="Biosiness" width="773" height="250">
       <span class="noai l-en">Every photo on this site is real. Some were retouched, for example to remove backgrounds, but none was generated by AI.</span><span class="noai l-it">Tutte le foto di questo sito sono reali. Alcune sono state ritoccate, ad esempio per rimuovere lo sfondo, ma nessuna è stata generata con l’AI.</span>
-      <span class="flinks"><a href="https://www.linkedin.com/in/alireza-mansouri-bioe" target="_blank" rel="noopener">LinkedIn</a><a href="https://biosiness.com/legal-notice">Legal notice</a><a href="https://biosiness.com/privacy">Privacy policy</a></span>
-      <span>© 2026 Biosiness srl · P. IVA 13880700961</span>
+      <span class="flinks"><a href="https://www.linkedin.com/in/alireza-mansouri-bioe" target="_blank" rel="noopener">LinkedIn</a><a href="legal-notice/"><span class="l-en">Legal notice</span><span class="l-it">Note legali</span></a><a href="privacy/"><span class="l-en">Privacy policy</span><span class="l-it">Privacy</span></a></span>
+      <span>© 2026 Biosiness srl · P. IVA / VAT IT13880700961 · REA MI-2750015 · <span class="l-en">No cookies, no tracking</span><span class="l-it">Nessun cookie, nessun tracciamento</span></span>
     </div>
   </div>
 </footer>
@@ -893,7 +976,7 @@ swb.forEach(b=>{b.addEventListener('click',()=>{cur=[+b.dataset.g,+b.dataset.i];
 
 /* language */
 const lbtn=document.querySelectorAll('.lang button');
-function setLang(l){lang=l;body.classList.toggle('it',l==='it');lbtn.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===l)));root.lang=l;try{localStorage.setItem('bsn-lang',l)}catch(e){}paint(cur);if(window.__morphName)window.__morphName()}
+function setLang(l){lang=l;body.classList.toggle('it',l==='it');lbtn.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===l)));root.lang=l;try{localStorage.setItem('bsn-lang',l)}catch(e){}paint(cur);if(window.__morphName)window.__morphName();if(window.__scent)window.__scent()}
 lbtn.forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
 let saved=null;try{saved=localStorage.getItem('bsn-lang')}catch(e){}
 setLang(saved||((navigator.language||'').toLowerCase().startsWith('it')?'it':'en'));
@@ -978,7 +1061,7 @@ else{requestAnimationFrame(frame);cycle();new IntersectionObserver(e=>{const v=e
 window.__morphName=()=>{mname.textContent=NAMES[lang][state]};
 
 /* scroll story */
-const chs=[...document.querySelectorAll('#chapters li')],frs=[...document.querySelectorAll('.frame .fr')],fcount=document.getElementById('fcount');
+const chs=[...document.querySelectorAll('#chapters li')],frs=[...document.querySelectorAll('#about .frame .fr')],fcount=document.getElementById('fcount');
 const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const i=chs.indexOf(e.target);
   chs.forEach((c,k)=>c.classList.toggle('on',k===i));frs.forEach((f,k)=>f.classList.toggle('on',k===i));fcount.textContent='0'+(i+1)}),{rootMargin:'-45% 0px -45% 0px'});
 chs.forEach(c=>cio.observe(c));
@@ -994,12 +1077,19 @@ const gstep=d=>{const f=track.querySelector('figure');track.scrollBy({left:d*(f.
 document.getElementById('gprev').addEventListener('click',()=>gstep(-1));document.getElementById('gnext').addEventListener('click',()=>gstep(1));
 track.tabIndex=0;track.addEventListener('keydown',e=>{if(e.key==='ArrowRight')gstep(1);if(e.key==='ArrowLeft')gstep(-1)});
 
-/* sample stepper */
-const stage=document.getElementById('stage'),sb=[...document.querySelectorAll('#ssteps button')],bar=document.getElementById('sbar');let si=0,auto=!reduce,timer;
-function step(i){si=i;stage.dataset.s=i;sb.forEach((b,k)=>{if(k===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
-  bar.classList.remove('run');void bar.offsetWidth;if(auto){bar.classList.add('run');clearTimeout(timer);timer=setTimeout(()=>step((si+1)%3),4500)}}
-sb.forEach((b,i)=>b.addEventListener('click',()=>{auto=false;clearTimeout(timer);bar.classList.remove('run');step(i)}));
-new IntersectionObserver(e=>{if(e[0].isIntersecting&&auto)step(si);else clearTimeout(timer)},{threshold:.4}).observe(stage);
+/* how it works: photo follows the step you are reading */
+{const root=document.getElementById('how'),cs=[...root.querySelectorAll('.chapters>li')],fs=[...root.querySelectorAll('.fr')],n=root.querySelector('.fcount'),ws=[...document.querySelectorAll('#who a')];
+const show=i=>{cs.forEach((c,k)=>c.classList.toggle('on',k===i));fs.forEach((f,k)=>f.classList.toggle('on',k===i));ws.forEach((w,k)=>w.classList.toggle('on',k===i));n.textContent=(i+1)+'/6'};
+const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)show(cs.indexOf(e.target))}),{rootMargin:'-50% 0px -49% 0px'});cs.forEach(c=>o.observe(c));
+ws.forEach((w,i)=>w.addEventListener('click',e=>{e.preventDefault();const r=cs[i].getBoundingClientRect(),stack=getComputedStyle(root).gridTemplateColumns.split(' ').length===1;
+  const y=stack?root.querySelector('.frame').offsetHeight+72:innerHeight/2-r.height/2;scrollTo({top:scrollY+r.top-y,behavior:reduce?'auto':'smooth'})}))}
+
+/* scent selector */
+const scr=document.getElementById('scr'),scn=document.getElementById('scn'),scd=document.getElementById('scd'),scw=[...document.querySelectorAll('#scv .w')];
+const SC={en:[['No scent','The material is neutral.'],['A hint','You notice it only up close.'],['Light','You notice it when you open the box.'],['Medium','You notice it when you hold the product.'],['Strong','You notice it as soon as you pick it up.'],['Strongest','You notice it before you touch it.']],
+it:[['Nessun aroma','Il materiale è neutro.'],['Appena accennato','Si sente solo da vicino.'],['Leggero','Si sente aprendo la scatola.'],['Medio','Si sente tenendo il prodotto in mano.'],['Forte','Si sente appena lo prendi.'],['Massimo','Si sente prima di toccarlo.']]};
+function scent(){const v=+scr.value,t=SC[lang][v];scn.textContent=t[0];scd.textContent=t[1];scr.setAttribute('aria-valuetext',t[0]);scw.forEach((w,i)=>w.classList.toggle('on',i<v))}
+scr.addEventListener('input',scent);scent();window.__scent=scent;
 
 /* topic links preselect form */
 document.querySelectorAll('[data-topic]').forEach(a=>a.addEventListener('click',()=>{const r=document.querySelector('input[name=topic][value='+a.dataset.topic+']');if(r)r.checked=true}));
